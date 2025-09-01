@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSL Color Picker</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: sans-serif;
+      background: linear-gradient(120deg,#3494e6,#ec6ead);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .container {
+      background:#fff;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .color-display {
+      width: 400px;
+      height: 200px;
+      margin: 20px auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      transition: background-color 0.3s ease-in-out;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .control {
+      display: flex;
+      align-items: center;
+      margin: 10px 0px 10px 80px;
+      width: 400px;
+    }
+
+    .slider-container {
+      display: flex;
+      align-items: center;
+      width: 80%;
+      margin-left: 40px;
+    }
+
+    label {
+      width: 80px;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    input[type="range"] {
+      width: 60%;
+      margin-right: 10px;
+    }
+
+    #copyButton {
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+    }
+    #copyButton:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>HSL Color Picker</h1>
+    <div class="color-display"></div>
+    <div class="controls">
+      <div class="control">
+        <label for="hue">Hue:</label>
+        <div class="slider-container">
+          <input type="range" id="hue" min="0" max="360" value="100">
+          <span id="hueValue">100</span>°
+        </div>
+      </div>
+      <div class="control">
+        <label for="saturation">Saturation:</label>
+        <div class="slider-container">
+          <input type="range" id="saturation" min="0" max="100" value="50">
+          <span id="saturationValue">50</span>%
+        </div>
+      </div>
+      <div class="control">
+        <label for="lightness">Lightness:</label>
+        <div class="slider-container">
+          <input type="range" id="lightness" min="0" max="100" value="45">
+          <span id="lightnessValue">45</span>%
+        </div>
+      </div>
+    </div>
+    <button id="copyButton">Copy Color</button>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const hueInput = document.getElementById("hue");
+      const saturationInput = document.getElementById("saturation");
+      const lightnessInput = document.getElementById("lightness");
+
+      const hueValueSpan = document.getElementById("hueValue");
+      const saturationValueSpan = document.getElementById("saturationValue");
+      const lightnessValueSpan = document.getElementById("lightnessValue");
+      const colorDisplay = document.querySelector(".color-display");
+      const copyButton = document.getElementById("copyButton");
+
+      hueInput.addEventListener("input", updateColor);
+      saturationInput.addEventListener("input", updateColor);
+      lightnessInput.addEventListener("input", updateColor);
+
+      updateColor();
+
+      function updateColor() {
+        const hue = hueInput.value;
+        const saturation = saturationInput.value;
+        const lightness = lightnessInput.value;
+
+        const color = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+        colorDisplay.style.backgroundColor = color;
+
+        hueValueSpan.textContent = hue;
+        saturationValueSpan.textContent = saturation;
+        lightnessValueSpan.textContent = lightness;
+      }
+
+      copyButton.addEventListener("click", copyToClipboard);
+
+      function copyToClipboard() {
+        const textToCopy = `hsl(${hueInput.value}, ${saturationInput.value}%, ${lightnessInput.value}%)`;
+        navigator.clipboard.writeText(textToCopy)
+          .then(() => alert("The color is copied to Clipboard"))
+          .catch(err => console.error("Unable to copy the data", err));
+      }
+    });
+  </script>
+</body>
+</html>
